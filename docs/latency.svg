@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Georgia, 'Times New Roman', serif" font-size="12">
+<rect width="640" height="360" fill="#f6f1e7"/>
+<text x="62" y="26" font-size="15" fill="#1d2a3a">Input to screen: rollback against delay-based</text>
+<line x1="62" x2="470" y1="308.0" y2="308.0" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="312.0" text-anchor="end" fill="#5a6472">0</text>
+<line x1="62" x2="470" y1="255.6" y2="255.6" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="259.6" text-anchor="end" fill="#5a6472">40</text>
+<line x1="62" x2="470" y1="203.2" y2="203.2" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="207.2" text-anchor="end" fill="#5a6472">80</text>
+<line x1="62" x2="470" y1="150.8" y2="150.8" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="154.8" text-anchor="end" fill="#5a6472">120</text>
+<line x1="62" x2="470" y1="98.4" y2="98.4" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="102.4" text-anchor="end" fill="#5a6472">160</text>
+<line x1="62" x2="470" y1="46.0" y2="46.0" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="50.0" text-anchor="end" fill="#5a6472">200</text>
+<text x="62.0" y="326" text-anchor="middle" fill="#5a6472">0</text>
+<text x="143.6" y="326" text-anchor="middle" fill="#5a6472">50</text>
+<text x="225.2" y="326" text-anchor="middle" fill="#5a6472">100</text>
+<text x="306.8" y="326" text-anchor="middle" fill="#5a6472">150</text>
+<text x="388.4" y="326" text-anchor="middle" fill="#5a6472">200</text>
+<text x="470.0" y="326" text-anchor="middle" fill="#5a6472">250</text>
+<line x1="62" x2="470" y1="308" y2="308" stroke="#1d2a3a"/>
+<text x="266" y="348" text-anchor="middle" fill="#1d2a3a">round-trip time (ms)</text>
+<text transform="translate(16 177) rotate(-90)" text-anchor="middle" fill="#1d2a3a">mean latency (ms)</text>
+<polyline fill="none" stroke="#c8432b" stroke-width="2.2" points="62.0,275.5 94.6,275.5 127.3,275.5 159.9,275.5 192.6,275.5 225.2,275.5 257.8,275.5 323.1,275.5 388.4,275.5 470.0,275.5"/>
+<circle cx="62.0" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="94.6" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="127.3" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="159.9" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="192.6" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="225.2" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="257.8" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="323.1" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="388.4" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="470.0" cy="275.5" r="2.6" fill="#c8432b"/>
+<line x1="486" x2="510" y1="56" y2="56" stroke="#c8432b" stroke-width="2.2"/>
+<text x="516" y="60" fill="#1d2a3a">rollback, own</text>
+<polyline fill="none" stroke="#c8432b" stroke-width="2.2" stroke-dasharray="6 4" points="62.0,275.5 94.6,275.5 127.3,253.7 159.9,253.7 192.6,231.8 225.2,231.8 257.8,210.0 323.1,188.2 388.4,166.3 470.0,122.7"/>
+<circle cx="62.0" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="94.6" cy="275.5" r="2.6" fill="#c8432b"/>
+<circle cx="127.3" cy="253.7" r="2.6" fill="#c8432b"/>
+<circle cx="159.9" cy="253.7" r="2.6" fill="#c8432b"/>
+<circle cx="192.6" cy="231.8" r="2.6" fill="#c8432b"/>
+<circle cx="225.2" cy="231.8" r="2.6" fill="#c8432b"/>
+<circle cx="257.8" cy="210.0" r="2.6" fill="#c8432b"/>
+<circle cx="323.1" cy="188.2" r="2.6" fill="#c8432b"/>
+<circle cx="388.4" cy="166.3" r="2.6" fill="#c8432b"/>
+<circle cx="470.0" cy="122.7" r="2.6" fill="#c8432b"/>
+<line x1="486" x2="510" y1="78" y2="78" stroke="#c8432b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="516" y="82" fill="#1d2a3a">rollback, peer</text>
+<polyline fill="none" stroke="#2f6f73" stroke-width="2.2" points="62.0,275.4 94.6,253.6 127.3,231.7 159.9,231.7 192.6,209.8 225.2,209.8 257.8,187.9 323.1,165.9 388.4,144.0 470.0,100.1"/>
+<circle cx="62.0" cy="275.4" r="2.6" fill="#2f6f73"/>
+<circle cx="94.6" cy="253.6" r="2.6" fill="#2f6f73"/>
+<circle cx="127.3" cy="231.7" r="2.6" fill="#2f6f73"/>
+<circle cx="159.9" cy="231.7" r="2.6" fill="#2f6f73"/>
+<circle cx="192.6" cy="209.8" r="2.6" fill="#2f6f73"/>
+<circle cx="225.2" cy="209.8" r="2.6" fill="#2f6f73"/>
+<circle cx="257.8" cy="187.9" r="2.6" fill="#2f6f73"/>
+<circle cx="323.1" cy="165.9" r="2.6" fill="#2f6f73"/>
+<circle cx="388.4" cy="144.0" r="2.6" fill="#2f6f73"/>
+<circle cx="470.0" cy="100.1" r="2.6" fill="#2f6f73"/>
+<line x1="486" x2="510" y1="100" y2="100" stroke="#2f6f73" stroke-width="2.2"/>
+<text x="516" y="104" fill="#1d2a3a">delay-based, own</text>
+<polyline fill="none" stroke="#6b4c8a" stroke-width="2.2" points="62.0,231.8 94.6,231.7 127.3,209.8 159.9,209.8 192.6,187.9 225.2,166.0 257.8,165.9 323.1,144.0 388.4,100.3 470.0,78.2"/>
+<circle cx="62.0" cy="231.8" r="2.6" fill="#6b4c8a"/>
+<circle cx="94.6" cy="231.7" r="2.6" fill="#6b4c8a"/>
+<circle cx="127.3" cy="209.8" r="2.6" fill="#6b4c8a"/>
+<circle cx="159.9" cy="209.8" r="2.6" fill="#6b4c8a"/>
+<circle cx="192.6" cy="187.9" r="2.6" fill="#6b4c8a"/>
+<circle cx="225.2" cy="166.0" r="2.6" fill="#6b4c8a"/>
+<circle cx="257.8" cy="165.9" r="2.6" fill="#6b4c8a"/>
+<circle cx="323.1" cy="144.0" r="2.6" fill="#6b4c8a"/>
+<circle cx="388.4" cy="100.3" r="2.6" fill="#6b4c8a"/>
+<circle cx="470.0" cy="78.2" r="2.6" fill="#6b4c8a"/>
+<line x1="486" x2="510" y1="122" y2="122" stroke="#6b4c8a" stroke-width="2.2"/>
+<text x="516" y="126" fill="#1d2a3a">delay, 20 ms jitter</text>
+</svg>

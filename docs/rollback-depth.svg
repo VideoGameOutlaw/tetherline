@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Georgia, 'Times New Roman', serif" font-size="12">
+<rect width="640" height="360" fill="#f6f1e7"/>
+<text x="62" y="26" font-size="15" fill="#1d2a3a">Rollback depth grows with round-trip time</text>
+<line x1="62" x2="470" y1="308.0" y2="308.0" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="312.0" text-anchor="end" fill="#5a6472">0</text>
+<line x1="62" x2="470" y1="255.6" y2="255.6" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="259.6" text-anchor="end" fill="#5a6472">2</text>
+<line x1="62" x2="470" y1="203.2" y2="203.2" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="207.2" text-anchor="end" fill="#5a6472">4</text>
+<line x1="62" x2="470" y1="150.8" y2="150.8" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="154.8" text-anchor="end" fill="#5a6472">6</text>
+<line x1="62" x2="470" y1="98.4" y2="98.4" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="102.4" text-anchor="end" fill="#5a6472">8</text>
+<line x1="62" x2="470" y1="46.0" y2="46.0" stroke="#d9cfbd" stroke-width="1"/>
+<text x="56" y="50.0" text-anchor="end" fill="#5a6472">10</text>
+<text x="62.0" y="326" text-anchor="middle" fill="#5a6472">0</text>
+<text x="143.6" y="326" text-anchor="middle" fill="#5a6472">50</text>
+<text x="225.2" y="326" text-anchor="middle" fill="#5a6472">100</text>
+<text x="306.8" y="326" text-anchor="middle" fill="#5a6472">150</text>
+<text x="388.4" y="326" text-anchor="middle" fill="#5a6472">200</text>
+<text x="470.0" y="326" text-anchor="middle" fill="#5a6472">250</text>
+<line x1="62" x2="470" y1="308" y2="308" stroke="#1d2a3a"/>
+<text x="266" y="348" text-anchor="middle" fill="#1d2a3a">round-trip time (ms)</text>
+<text transform="translate(16 177) rotate(-90)" text-anchor="middle" fill="#1d2a3a">frames</text>
+<polyline fill="none" stroke="#c8432b" stroke-width="2.2" points="62.0,308.0 94.6,308.0 127.3,281.8 159.9,281.8 192.6,255.6 225.2,255.6 257.8,229.4 323.1,203.2 388.4,177.0 470.0,124.6"/>
+<circle cx="62.0" cy="308.0" r="2.6" fill="#c8432b"/>
+<circle cx="94.6" cy="308.0" r="2.6" fill="#c8432b"/>
+<circle cx="127.3" cy="281.8" r="2.6" fill="#c8432b"/>
+<circle cx="159.9" cy="281.8" r="2.6" fill="#c8432b"/>
+<circle cx="192.6" cy="255.6" r="2.6" fill="#c8432b"/>
+<circle cx="225.2" cy="255.6" r="2.6" fill="#c8432b"/>
+<circle cx="257.8" cy="229.4" r="2.6" fill="#c8432b"/>
+<circle cx="323.1" cy="203.2" r="2.6" fill="#c8432b"/>
+<circle cx="388.4" cy="177.0" r="2.6" fill="#c8432b"/>
+<circle cx="470.0" cy="124.6" r="2.6" fill="#c8432b"/>
+<line x1="486" x2="510" y1="56" y2="56" stroke="#c8432b" stroke-width="2.2"/>
+<text x="516" y="60" fill="#1d2a3a">mean depth</text>
+<polyline fill="none" stroke="#c8432b" stroke-width="2.2" stroke-dasharray="6 4" points="62.0,281.8 94.6,281.8 127.3,273.3 159.9,260.2 192.6,242.6 225.2,224.9 257.8,212.0 323.1,181.6 388.4,146.3 470.0,109.6"/>
+<circle cx="62.0" cy="281.8" r="2.6" fill="#c8432b"/>
+<circle cx="94.6" cy="281.8" r="2.6" fill="#c8432b"/>
+<circle cx="127.3" cy="273.3" r="2.6" fill="#c8432b"/>
+<circle cx="159.9" cy="260.2" r="2.6" fill="#c8432b"/>
+<circle cx="192.6" cy="242.6" r="2.6" fill="#c8432b"/>
+<circle cx="225.2" cy="224.9" r="2.6" fill="#c8432b"/>
+<circle cx="257.8" cy="212.0" r="2.6" fill="#c8432b"/>
+<circle cx="323.1" cy="181.6" r="2.6" fill="#c8432b"/>
+<circle cx="388.4" cy="146.3" r="2.6" fill="#c8432b"/>
+<circle cx="470.0" cy="109.6" r="2.6" fill="#c8432b"/>
+<line x1="486" x2="510" y1="78" y2="78" stroke="#c8432b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="516" y="82" fill="#1d2a3a">mean, 20 ms jitter</text>
+<polyline fill="none" stroke="#2f6f73" stroke-width="2.2" points="62.0,308.0 94.6,308.0 127.3,281.8 159.9,281.8 192.6,255.6 225.2,255.6 257.8,229.4 323.1,203.2 388.4,177.0 470.0,124.6"/>
+<circle cx="62.0" cy="308.0" r="2.6" fill="#2f6f73"/>
+<circle cx="94.6" cy="308.0" r="2.6" fill="#2f6f73"/>
+<circle cx="127.3" cy="281.8" r="2.6" fill="#2f6f73"/>
+<circle cx="159.9" cy="281.8" r="2.6" fill="#2f6f73"/>
+<circle cx="192.6" cy="255.6" r="2.6" fill="#2f6f73"/>
+<circle cx="225.2" cy="255.6" r="2.6" fill="#2f6f73"/>
+<circle cx="257.8" cy="229.4" r="2.6" fill="#2f6f73"/>
+<circle cx="323.1" cy="203.2" r="2.6" fill="#2f6f73"/>
+<circle cx="388.4" cy="177.0" r="2.6" fill="#2f6f73"/>
+<circle cx="470.0" cy="124.6" r="2.6" fill="#2f6f73"/>
+<line x1="486" x2="510" y1="100" y2="100" stroke="#2f6f73" stroke-width="2.2"/>
+<text x="516" y="104" fill="#1d2a3a">deepest</text>
+</svg>

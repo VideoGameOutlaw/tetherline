@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tetherline: rollback netcode laboratory</title>
+<meta name="description" content="Two or four peers of a small arena game, rollback netcode between them, and a simulated network you can make worse.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sky">
+  <svg class="kites" viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path class="line" d="M700 220 Q 760 140 800 80"/>
+    <path class="line" d="M1180 220 Q 1110 150 1060 50"/>
+    <path class="line taut" d="M800 80 Q 920 120 1060 50"/>
+    <g transform="translate(800 80) rotate(-18)"><path class="kite k1" d="M0 -34 L22 0 L0 46 L-22 0 Z"/><path class="tail" d="M0 46 q 8 12 0 22 q -8 10 0 22"/></g>
+    <g transform="translate(1060 50) rotate(14)"><path class="kite k2" d="M0 -34 L22 0 L0 46 L-22 0 Z"/><path class="tail" d="M0 46 q -8 12 0 22 q 8 10 0 22"/></g>
+  </svg>
+  <div class="masthead">
+    <h1>Tetherline</h1>
+    <p class="lede">Rollback netcode for a tiny arena game. Every peer runs here, joined by a simulated network you can make worse.</p>
+  </div>
+</header>
+<main>
+  <section class="controls" aria-label="Session and network">
+    <fieldset>
+      <legend>Netcode</legend>
+      <label><input type="radio" name="mode" value="rollback" checked> Rollback</label>
+      <label><input type="radio" name="mode" value="delay"> Delay-based</label>
+    </fieldset>
+    <fieldset>
+      <legend>Players</legend>
+      <label><input type="radio" name="players" value="2" checked> Two</label>
+      <label><input type="radio" name="players" value="4"> Four</label>
+    </fieldset>
+    <div class="slider"><label for="rtt">Round-trip time</label><input type="range" id="rtt" min="0" max="300" step="10" value="100"><output for="rtt" id="rtt-out">100 ms</output></div>
+    <div class="slider"><label for="jitter">Jitter</label><input type="range" id="jitter" min="0" max="60" step="5" value="10"><output for="jitter" id="jitter-out">10 ms</output></div>
+    <div class="slider"><label for="loss">Packet loss</label><input type="range" id="loss" min="0" max="30" step="1" value="2"><output for="loss" id="loss-out">2 %</output></div>
+    <div class="slider"><label for="delay">Input delay</label><input type="range" id="delay" min="0" max="8" step="1" value="1"><output for="delay" id="delay-out">1 frame</output></div>
+    <div class="buttons">
+      <label class="check"><input type="checkbox" id="autopilot" checked> Bot plays player 1</label>
+      <button type="button" id="restart">Restart match</button>
+      <button type="button" id="inject">Inject desync</button>
+    </div>
+    <p class="keys">Untick the bot to play: arrows or WASD move, Space or J fires, Shift or K dashes. Delay and player changes restart the match.</p>
+  </section>
+
+  <section class="tether-wrap" aria-label="Packets in flight">
+    <h2>On the line</h2>
+    <canvas id="tether" width="960" height="150" role="img" aria-label="Packets in flight between the peers"></canvas>
+    <p class="net" id="net" role="status" aria-label="Simulation status">Loading the simulation…</p>
+  </section>
+
+  <section class="peers" id="peers" aria-label="Peers"></section>
+
+  <section class="notes">
+    <h2>Reading the panels</h2>
+    <p>Each panel is one machine's view of the same match. The bars show how many frames that machine rolled back on each tick. The strip below them follows one other player's inputs: <span class="sw c"></span> confirmed and predicted right, <span class="sw x"></span> predicted wrong and corrected by a rollback, <span class="sw p"></span> still a guess, <span class="sw f"></span> not simulated yet.</p>
+    <p>In delay-based mode nobody guesses: a machine waits until every input for a frame has arrived. Raise the round-trip time past the input delay and watch it stall. Inject a desync and player 2's machine nudges one value in a frame twenty frames ahead; the others report the exact frame once its checksum arrives.</p>
+  </section>
+</main>
+<footer><p>Built with Go and WebAssembly. Integer physics, so every peer computes the same bits.</p></footer>
+<template id="peer-tpl">
+  <article class="peer">
+    <header><h3></h3><span class="badge"></span></header>
+    <canvas class="arena" width="480" height="270" role="img"></canvas>
+    <dl class="stats">
+      <div><dt>Frame</dt><dd class="frame"></dd></div>
+      <div><dt>Confirmed</dt><dd class="confirmed"></dd></div>
+      <div><dt>Rollbacks</dt><dd class="rollbacks"></dd></div>
+      <div><dt>Resimulated</dt><dd class="resim"></dd></div>
+      <div><dt>Waited</dt><dd class="stalls"></dd></div>
+    </dl>
+    <canvas class="depth" width="480" height="60" role="img"></canvas>
+    <canvas class="timeline" width="480" height="22" role="img"></canvas>
+    <p class="desync" hidden></p>
+  </article>
+</template>
+<script src="wasm_exec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

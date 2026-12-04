@@ -1,0 +1,7 @@
+arena step (4 players): 1367 ns
+save: 47 ns
+load: 40 ns
+checksum: 128 ns
+session tick incl. rollbacks and simulated network, 0 ms RTT: 1544 ns
+session tick incl. rollbacks and simulated network, 100 ms RTT: 1919 ns
+session tick incl. rollbacks and simulated network, 200 ms RTT: 2353 ns

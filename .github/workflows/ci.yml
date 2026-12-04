@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - name: vet
+        run: |
+          go vet ./...
+          GOOS=js GOARCH=wasm go vet ./cmd/wasm
+      - name: test
+        run: go test -timeout 20m ./...
+      - name: race
+        run: go test -race -short -timeout 20m ./...
+      - name: checksum log on this architecture
+        run: ./scripts/crossarch.sh "checksums-${{ matrix.os }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checksums-${{ matrix.os }}
+          path: checksums-${{ matrix.os }}.txt
+
+  cross-arch:
+    needs: go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: checksums-*
+          merge-multiple: true
+      - name: amd64 and arm64 logs are identical
+        run: cmp checksums-ubuntu-latest.txt checksums-macos-15.txt
+
+  fuzz-and-mutants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+      - name: fuzz the packet decoder
+        run: ./scripts/fuzz.sh 30s
+      - name: planted bugs must be caught
+        run: ./scripts/mutants.sh
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: ./scripts/build-web.sh
+      - run: npm ci --no-audit --no-fund
+        working-directory: e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: e2e
+      - run: npx playwright test
+        working-directory: e2e
